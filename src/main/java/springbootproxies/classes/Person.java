@@ -1,2 +1,10 @@
-package springbootproxies.classes;public interface Person {
+package springbootproxies.classes;
+
+public interface Person {
+    public void introduce();
+    public void sayAge();
+    public void sayWhereFrom();
+
+
+
 }

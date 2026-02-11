@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.3'
+    // --- THIS IS THE MISSING PLUGIN CAUSING YOUR ERROR ---
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'org.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// 1. Define the Spring Cloud version variable here
+ext {
+    set('springCloudVersion', "2023.0.0")
+}
+
+dependencies {
+    // 2. Gateway (The Proxy)
+    implementation 'org.springframework.cloud:spring-cloud-starter-gateway'
+
+    // 3. Actuator (For checking routes)
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // 4. Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+// 5. Now this block will work because the plugin is added at the top
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
